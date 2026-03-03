@@ -1,0 +1,52 @@
+# Model Configuration
+model:
+  name: "yolov8n"  # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  input_size: [640, 640]
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  
+# Classes for detection
+classes:
+  file: "config/classes.txt"
+  names: ["person", "bicycle", "car", "motorcycle", "bus", "truck", "traffic light", "stop sign"]
+  
+# Data paths
+data:
+  train_images: "data/processed/train/images"
+  train_labels: "data/processed/train/labels"
+  val_images: "data/processed/validation/images"
+  val_labels: "data/processed/validation/labels"
+  test_images: "data/raw/images"
+  test_videos: "data/raw/videos"
+  
+# Training parameters
+training:
+  batch_size: 16
+  epochs: 100
+  learning_rate: 0.001
+  optimizer: "Adam"
+  weight_decay: 0.0005
+  momentum: 0.937
+  warmup_epochs: 3
+  workers: 8
+  device: "cuda"  # or "cpu"
+  
+# Augmentation
+augmentation:
+  mosaic: 1.0
+  flipud: 0.0
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  
+# Output directories
+output:
+  model_dir: "outputs/trained_models"
+  predictions_dir: "outputs/predictions"
+  logs_dir: "outputs/logs"
+  eval_dir: "outputs/evaluation_results"

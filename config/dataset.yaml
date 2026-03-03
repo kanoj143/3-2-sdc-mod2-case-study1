@@ -1,0 +1,9 @@
+# Dataset configuration for YOLO training
+path: ../data  # dataset root dir
+train: processed/train/images  # train images
+val: processed/validation/images  # val images
+test: raw/images  # test images (optional)
+
+# Classes
+nc: 8  # number of classes
+names: ['person', 'bicycle', 'car', 'motorcycle', 'bus', 'truck', 'traffic light', 'stop sign']  # class names
